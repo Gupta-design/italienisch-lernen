@@ -28,7 +28,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google" content="notranslate">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io https://*.workers.dev https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://www.gstatic.com; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://*.workers.dev https://*.googleapis.com https://accounts.google.com https://*.firebaseapp.com https://www.gstatic.com; frame-src https://accounts.google.com https://*.firebaseapp.com https://apis.google.com; form-action 'self'; base-uri 'self'; object-src 'none';">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Italienisch lebendig lernen — inspiriert von Birkenbihl</title>
 <meta name="description" content="Italienisch spielerisch lernen: Vokabeln, Dialoge, Aussprache und Bestenliste — inspiriert von der Birkenbihl-Lernphilosophie. Kostenlos starten.">
@@ -59,9 +59,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Italienisch Lebendig">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
 <!-- Firebase-Stub: window.FB.ready existiert sofort synchron, damit Code, der es
      referenziert, nicht auf das Laden des Moduls unten warten muss. -->
 <script>
@@ -170,8 +167,8 @@ nav.tabs button.active{background:var(--accent); color:#fff; border-color:var(--
 main{max-width:880px; margin:0 auto; padding:20px 16px 80px;}
 section.view{display:none;}
 section.view.active{display:block;}
-h2{color:var(--accent); font-size:1.4rem; margin-top:0; font-family:'Fredoka',cursive; font-weight:700; letter-spacing:0.2px;}
-h3{color:#5a4632; font-size:1.1rem; font-family:'Fredoka',cursive; font-weight:700;}
+h2{color:var(--accent); font-size:1.4rem; margin-top:0; font-family:'Poppins',sans-serif; font-weight:700; letter-spacing:0.2px;}
+h3{color:#5a4632; font-size:1.1rem; font-family:'Poppins',sans-serif; font-weight:700;}
 .card{
   background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px;
   margin-bottom:16px; box-shadow:var(--shadow);
@@ -244,7 +241,7 @@ h3{color:#5a4632; font-size:1.1rem; font-family:'Fredoka',cursive; font-weight:7
 }
 .vip-lockbox b{color:var(--accent);}
 .vip-box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow:var(--shadow);}
-.vip-price{font-size:2.2rem; font-weight:800; color:var(--accent); font-family:'Fredoka',cursive;}
+.vip-price{font-size:2.2rem; font-weight:800; color:var(--accent); font-family:'Poppins',sans-serif;}
 .vip-price span{font-size:1rem; color:var(--sub); font-weight:500;}
 .note{
   background:#f4efe3; border-left:4px solid var(--accent3); padding:10px 14px; border-radius:6px;
@@ -370,7 +367,7 @@ table.gram th{background:var(--chip);}
 
 /* Satz bauen (Sentence Builder) */
 .sb-section{margin-top:16px;}
-.sb-section h3{margin:0 0 4px; font-family:'Fredoka',cursive; color:var(--accent2);}
+.sb-section h3{margin:0 0 4px; font-family:'Poppins',sans-serif; color:var(--accent2);}
 .sb-line-group{border-bottom:1px dashed var(--line); padding:14px 0;}
 .sb-line-group:last-child{border-bottom:none;}
 .sb-task{background:#f4efe3; border-radius:12px; padding:14px; margin:8px 0;}
@@ -537,7 +534,7 @@ header{
     url("images/header-colosseo.jpg") center 32%/cover no-repeat;
   box-shadow:0 4px 18px rgba(40,20,10,0.25);
 }
-header .hero h1{margin:0 0 8px; font-family:'Fredoka',sans-serif; font-size:2rem;}
+header .hero h1{margin:0 0 8px; font-family:'Poppins',sans-serif; font-size:2rem;}
 header .hero p{margin:4px 0; opacity:0.95;}
 header .hero .small{opacity:0.85; font-size:0.85rem;}
 .btn-primary{display:inline-block; background:#fff; color:var(--accent); border:none; border-radius:999px; padding:10px 22px; font-weight:700; cursor:pointer; text-decoration:none; margin-top:10px; font-size:0.95rem;}
@@ -620,6 +617,11 @@ footer a:hover{color:var(--ink);}
 </div>
 
 <style id="fx-style">
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff) format('woff');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/poppins-500.woff) format('woff');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600 800;font-display:swap;src:url(fonts/poppins-700.woff) format('woff');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:600 800;font-display:swap;src:url(fonts/poppins-700i.woff) format('woff');}
+
 #view-start:not(.show-about) > :not(#todayBox){display:none;}
 /* ===== v0.36.0: Zonen-Navigation, Heute, Lernpfad, Hör-Studio, Reise-Karte, Effekte ===== */
 :root{--zone:#7b5ea7; --zone-soft:rgba(123,94,167,.12);}
@@ -752,7 +754,7 @@ body[data-zone] .view.active > div[id$="Box"]:first-child > .card:first-child h2
 @keyframes fxPopUp{0%{opacity:0; margin-top:0;}15%{opacity:1;}100%{opacity:0; margin-top:-56px;}}
 .fx-modal-overlay{position:fixed; inset:0; background:rgba(30,16,8,.55); display:flex; align-items:center; justify-content:center; z-index:10000; padding:16px; animation:fxFade .2s;}
 .fx-modal{background:var(--panel); border-radius:20px; padding:26px 22px; max-width:400px; width:100%; text-align:center; box-shadow:0 12px 40px rgba(0,0,0,.4); animation:fxBounce .45s;}
-.fx-modal h3{margin:6px 0; font-family:'Fredoka',cursive; font-size:1.5rem; color:var(--accent);}
+.fx-modal h3{margin:6px 0; font-family:'Poppins',sans-serif; font-size:1.5rem; color:var(--accent);}
 .fx-modal p{margin:6px 0;}
 .fx-modal-icon{font-size:3.2rem; line-height:1;}
 .fx-stars-big{font-size:2.2rem; letter-spacing:4px; margin:8px 0;}
@@ -1071,7 +1073,7 @@ nav.zone-nav button{font-family:inherit;}
   <p class="small"><a href="#" onclick="event.preventDefault(); document.getElementById('modalImpressum').style.display='flex'">Impressum</a> ·
   <a href="#" onclick="event.preventDefault(); document.getElementById('modalDatenschutz').style.display='flex'">Datenschutz</a></p>
   <p class="small">© 2026 Dirk Schnettler · Alle Rechte vorbehalten</p>
-  <div class="version-tag">v0.41.0</div>
+  <div class="version-tag">v0.43.0</div>
 </footer>
 
 <div class="modal-overlay" id="modalImpressum" style="display:none;">
@@ -1084,6 +1086,7 @@ nav.zone-nav button{font-family:inherit;}
     <p><strong>Umsatzsteuer-ID</strong><br>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
     <p><strong>Verantwortlich für den Inhalt</strong><br>Dirk Schnettler, Rembrandtstr. 39, 45147 Essen</p>
     <p><strong>Urheberrecht</strong><br>© 2026 Dirk Schnettler. Alle Rechte vorbehalten.</p>
+    <p><strong>Bildnachweis</strong><br>Die Bilder und Illustrationen dieser App (Header, Karte, Reise-Bilder, Maskottchen) wurden mit KI-Bildgeneratoren erzeugt. Die Audiodateien sind mit KI-Stimmen (Microsoft Azure Speech) erzeugt.</p>
   </div>
 </div>
 
@@ -1091,25 +1094,20 @@ nav.zone-nav button{font-family:inherit;}
   <div class="modal-box">
     <button class="modal-close" onclick="this.closest('.modal-overlay').style.display='none'">✕</button>
     <h2>Datenschutzerklärung</h2>
-    <p><strong>1. Verantwortlicher</strong><br>Dirk Schnettler, Rembrandtstr. 39, 45147 Essen, dirkschnettler@icloud.com</p>
-    <p><strong>2. Übersicht</strong><br>Diese App verarbeitet die Daten, die für Anmeldung, Lernfortschritt und Bestenliste
-    nötig sind. Es sind keine Tracking- oder Analyse-Tools (z. B. Google Analytics) im Einsatz.</p>
-    <p><strong>3. Hosting</strong><br>Über GitHub Pages (GitHub Inc./Microsoft, USA).</p>
-    <p><strong>4. Registrierung &amp; Anmeldung</strong><br>Für Fortschritt und Bestenliste kannst du dich per E-Mail/Passwort
-    anmelden (Firebase Authentication, Google Ireland Limited / Google LLC, USA). Gespeichert werden dabei deine
-    E-Mail-Adresse, ein verschlüsseltes Passwort sowie eine eindeutige Nutzer-ID. Rechtsgrundlage: Art. 6 Abs. 1 lit. b
-    DSGVO (Vertragserfüllung / Nutzerkonto).</p>
-    <p><strong>5. Bestenliste</strong><br>Die Bestenliste ist freiwillig (Opt-in). Aktivierst du sie, werden dein gewählter
-    Anzeigename, deine Punktzahl und ein Zeitstempel in einer Cloud-Firestore-Datenbank (Google Ireland Limited)
-    gespeichert und für andere Nutzer sichtbar. Du kannst die Teilnahme jederzeit wieder deaktivieren — dein Eintrag
-    wird dann gelöscht. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).</p>
-    <p><strong>6. Lokale Speicherung</strong><br>Dein Lernfortschritt (gelernte Wörter, abgeschlossene Lektionen) wird
-    zusätzlich lokal im Browser (localStorage) gespeichert, für die Grundfunktion notwendig, daher keine gesonderte
-    Einwilligung nach § 25 TTDSG erforderlich.</p>
-    <p><strong>7. Speicherdauer</strong><br>Konto- und Fortschrittsdaten werden gespeichert, bis du dein Konto löschen lässt.
-    Bestenlisten-Einträge werden bei Deaktivierung sofort gelöscht.</p>
-    <p><strong>8. Anonyme Besucherzählung</strong><br>Bei jedem Seitenaufruf wird in unserer Firestore-Datenbank (Google Ireland Limited / Google LLC) ein anonymer Tageszähler um 1 erhöht. Es werden keine IP-Adresse, keine Kennung und keine Profildaten gespeichert, und auf deinem Gerät wird dafür nichts abgelegt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer groben Reichweitenmessung).</p>
-    <p>Dies ist eine allgemeine Vorlage, keine Rechtsberatung.</p>
+    <p><strong>1. Verantwortlicher</strong><br>Dirk Schnettler, Rembrandtstr. 39, 45147 Essen, Deutschland, E-Mail: dirkschnettler@icloud.com</p>
+    <p><strong>2. Übersicht</strong><br>Diese App verarbeitet nur die Daten, die für Anmeldung, Lernfortschritt, Bestenliste und eine anonyme Reichweitenmessung nötig sind. Es sind keine Werbe- oder Analyse-Tools (z. B. Google Analytics) im Einsatz. Einige eingebundene Dienste (Google, GitHub) verarbeiten dabei Daten in eigener Verantwortung bzw. in unserem Auftrag.</p>
+    <p><strong>3. Hosting</strong><br>Diese Seite wird über GitHub Pages (GitHub Inc. / Microsoft, USA) bereitgestellt. Beim Aufruf verarbeitet GitHub automatisch technische Daten (u. a. IP-Adresse, Browsertyp, Zugriffszeit) in Server-Logs. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (sicherer und effizienter Betrieb). Näheres: docs.github.com/site-policy.</p>
+    <p><strong>4. Schriftarten</strong><br>Die verwendeten Schriftarten (Poppins; Lizenz: SIL Open Font License) werden von unserem eigenen Server ausgeliefert. Es erfolgt keine Verbindung zu Google-Servern.</p>
+    <p><strong>5. Registrierung &amp; Anmeldung</strong><br>Für Fortschritt und Bestenliste kannst du dich per E-Mail/Passwort anmelden (Firebase Authentication, Google Ireland Limited / Google LLC). Gespeichert werden deine E-Mail-Adresse, ein verschlüsseltes Passwort, dein Name und eine eindeutige Nutzer-ID. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Nutzerkonto).</p>
+    <p><strong>6. Bestenliste</strong><br>Die Bestenliste ist freiwillig (Opt-in). Aktivierst du sie, werden dein gewählter Anzeigename, deine Punktzahl und ein Zeitstempel in einer Cloud-Firestore-Datenbank (Google) gespeichert und für andere Nutzer sichtbar. Du kannst die Teilnahme jederzeit deaktivieren, dein Eintrag wird dann gelöscht. Die Teilnahme ist ab 16 Jahren möglich; jüngere Nutzer brauchen die Zustimmung der Eltern. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).</p>
+    <p><strong>7. Lokale Speicherung im Browser</strong><br>Lernfortschritt, Profil und Geräteeinstellungen werden im localStorage deines Browsers gespeichert. Das bleibt auf deinem Gerät. Da dies für die Grundfunktion notwendig ist, ist keine gesonderte Einwilligung nach § 25 TDDDG erforderlich.</p>
+    <p><strong>8. Anonyme Besucherzählung</strong><br>Bei jedem Seitenaufruf erhöht die App in unserer Firestore-Datenbank (Google) einen anonymen Tageszähler um 1. Wir speichern dabei keine IP-Adresse, keine Kennung und keine Profildaten, und auf deinem Gerät wird dafür nichts abgelegt. Technisch bedingt sieht Google bei der Verbindung deine IP-Adresse. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Interesse an einer groben Reichweitenmessung). Ebenso zählen wir anonym, wie oft bestimmte Schritte ausgeführt werden (z. B. „Lektion 1 abgeschlossen“ oder „Teilen“), ohne Kennung und ohne diese Information auf deinem Gerät zu speichern.</p>
+    <p><strong>9. Verbindung zu Google beim Seitenaufruf</strong><br>Zur Anmeldung und für die Bestenliste lädt die App Programmbibliotheken (Firebase) von Google-Servern (gstatic.com) und verbindet sich mit Google-Diensten. Dabei wird deine IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <p><strong>10. Sprachausgabe</strong><br>Die Audiodateien sind vorab erzeugt (KI-Stimmen von Microsoft Azure Speech) und liegen auf unserem Server. Beim Abspielen werden keine Daten an Microsoft übertragen. Wenn für ein Wort keine Audiodatei vorhanden ist, nutzt die App die Sprachausgabe deines Geräts.</p>
+    <p><strong>11. Empfänger &amp; Drittlandübermittlung</strong><br>Google und GitHub/Microsoft verarbeiten Daten auch in den USA. Die Übermittlung stützt sich auf den Angemessenheitsbeschluss zum EU-US Data Privacy Framework (soweit der Anbieter zertifiziert ist) bzw. auf Standardvertragsklauseln (Art. 45, 46 DSGVO).</p>
+    <p><strong>12. Speicherdauer</strong><br>Konto- und Fortschrittsdaten werden gespeichert, bis du dein Konto löschen lässt (formlos per E-Mail an die oben genannte Adresse). Bestenlisten-Einträge werden bei Deaktivierung sofort gelöscht. Der Tageszähler enthält keine personenbezogenen Daten.</p>
+    <p><strong>13. Deine Rechte</strong><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 15–21 DSGVO). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Wende dich dazu an die oben genannte E-Mail-Adresse. Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, in Nordrhein-Westfalen bei der Landesbeauftragten für Datenschutz und Informationsfreiheit (ldi.nrw.de).</p>
+    <p><strong>14. Keine Pflicht zur Bereitstellung</strong><br>Die Nutzung der App als Gast ist ohne Angabe personenbezogener Daten möglich. Für Konto und Bestenliste sind die genannten Daten erforderlich. Es findet keine automatisierte Entscheidungsfindung statt.</p>
   </div>
 </div>
 
@@ -14250,6 +14248,167 @@ window.renderToday = function(){
 
 /* ---------- Erstes Rendern nach dem Umbau ---------- */
 try{ zoneRender(typeof fxCurView !== "undefined" && fxCurView ? fxCurView : "start"); renderToday(); }catch(e){ console.log("s-init", e && e.message); }
+
+</script>
+<script>
+/* ============ GAST-START v0.42.0 ============ */
+const A_TX = {
+  acctT:"Gut gemacht — Lektion geschafft! 🎉",
+  acctS:"Möchtest du deinen Fortschritt sichern und bei der Bestenliste mitmachen? Ein kostenloses Konto dauert eine Minute. Du kannst auch ohne Konto weiterlernen.",
+  acctBtn:"Konto erstellen", acctLink:"Fortschritt sichern",
+  share:"An Freunde schicken", shareText:"Ich lerne gerade Italienisch mit dieser kostenlosen App — komm mit:"
+};
+const A = {
+  tx: ()=>A_TX, name:"Italienisch lebendig lernen", url:"https://learnitalianlive.de/",
+  openReg: ()=>showRegOverlay()
+};
+/* ---------- Gast-Start ohne Anmeldefenster, Konto-Angebot nach Lektion 1, Teilen, anonyme Schritt-Zähler ---------- */
+/* Gast ist jetzt der Normalfall: kein Anmeldefenster beim Öffnen von Lektionen & Co. */
+window.isGuestMode = function(){ return true; };
+
+/* Anonyme Zähler (ohne Kennung, ohne Speicherung auf dem Gerät). Eigene Geräte (?owner=1) zählen nicht. */
+function aEv(name){
+  try{
+    if(localStorage.getItem("visit_owner") === "1") return;
+    const day = new Date().toISOString().slice(0, 10);
+    if(window.FB && window.FB.ready){
+      window.FB.ready.then(function(){
+        if(window.FB.db && window.FB.docCount) window.FB.docCount("visits", day + "~" + name).catch(function(){});
+      });
+    }
+  }catch(e){}
+}
+function aHasAccount(){ try{ const p = loadProfile(); return !!(p && p.confirmed); }catch(e){ return false; } }
+
+/* Schritt-Ereignisse */
+const _aStepGo = sStepGo;
+window.sStepGo = function(i){ aEv("start-schritt" + (i + 1)); _aStepGo(i); };
+let aPrev = null;
+function aSnapshot(){ return {l1: !!(state.lessonsDone || {})[1], l: lessonsDoneCount(), w10: sMarked() >= 10, pd: state.planDays || 0}; }
+const _aSaveOrig = saveState;
+window.saveState = function(){
+  _aSaveOrig();
+  try{
+    const now = aSnapshot();
+    if(aPrev){
+      if(now.l1 && !aPrev.l1) aEv("lektion1-fertig");
+      if(now.w10 && !aPrev.w10) aEv("woerter10");
+      if(now.pd > aPrev.pd) aEv("tagesplan");
+      if(now.l > aPrev.l) aOfferAccount(now.l);
+    }
+    aPrev = now;
+  }catch(e){}
+};
+try{ aPrev = aSnapshot(); }catch(e){}
+
+/* Konto-Angebot: nach Lektion 1 und noch einmal nach Lektion 3, danach nie wieder */
+function aOfferAccount(done){
+  if(aHasAccount()) return;
+  const n = state.acctPrompt || 0;
+  if((n === 0 && done >= 1) || (n === 1 && done >= 3)){
+    state.acctPrompt = n + 1;
+    fxPersist();
+    const T = A.tx();
+    setTimeout(function(){
+      aEv("konto-angebot");
+      fxCelebrate({icon:"💾", title:T.acctT, sub:T.acctS, sound:"click", confetti:false,
+        buttons:[{label:T.acctBtn, onclick:function(){ aEv("konto-klick"); try{ A.openReg(); }catch(e){} }}]});
+    }, 2500);
+  }
+}
+
+/* Teilen */
+function aShare(){
+  aEv("teilen");
+  const T = A.tx(), text = T.shareText, url = A.url;
+  if(navigator.share){ navigator.share({title:A.name, text:text, url:url}).catch(function(){}); }
+  else { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank", "noopener"); }
+}
+const _aTodayOrig = renderToday;
+window.renderToday = function(){
+  _aTodayOrig();
+  try{
+    const box = document.getElementById("todayBox");
+    if(!box) return;
+    const T = A.tx();
+    box.innerHTML += `<p class="s-about"><button class="s-link" onclick="aShare()">📤 ${T.share}</button>${aHasAccount() ? "" : ` <button class="s-link" onclick="aEv('konto-klick');A.openReg()">💾 ${T.acctLink}</button>`}</p>`;
+  }catch(e){ console.log("a-today", e && e.message); }
+};
+try{ renderToday(); }catch(e){}
+
+</script>
+<script>
+/* ============ MASKOTTCHEN v0.43.0 (Passero) ============ */
+const M_TX = {
+  hide:"Ausblenden", show:"Maskottchen anzeigen",
+  newbie:["Ciao! Ich bin {name}. Ich zeige dir Schritt für Schritt, wie es losgeht.","Ciao! Ich bin {name} und begleite dich. Fang einfach mit Schritt 1 an!"],
+  hello:["Buongiorno{name}! Ein kleiner Schritt heute reicht.","Schön, dass du da bist{name}! Weiter geht's.","Ciao{name}! Jeden Tag ein bisschen — so bleibt es hängen."],
+  due:"Pssst: {n} Wörter warten auf eine Wiederholung. Das dauert nur ein paar Minuten!",
+  streak:"🔥 {n} Tage in Folge{name} — bravissimo!",
+  allDone:["Bravo! Dein Tagesplan ist geschafft. Morgen sehen wir uns wieder!","Alles erledigt für heute — du kannst stolz sein. Oder ein Spiel wagen?"]
+};
+const M = {tx:()=>M_TX, name:"Passero", img:"images/avatar/passero.webp"};
+/* ---------- Maskottchen: Sprechblase auf Heute, Feier-Fenster, ausblendbar ---------- */
+(function(){
+  try{
+    const st = document.createElement("style");
+    st.textContent = `
+.av-row{display:flex;align-items:flex-end;gap:10px;margin:2px 0 12px;}
+.av-img{width:84px;height:auto;flex:0 0 84px;transform-origin:50% 100%;animation:avBob 3.2s ease-in-out infinite;}
+.av-bubble{position:relative;flex:1;background:#fff;border:2px solid var(--zone,#c1502e);border-radius:16px;padding:10px 32px 10px 14px;font-size:.95rem;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.06);}
+.av-bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-left:2px solid var(--zone,#c1502e);border-bottom:2px solid var(--zone,#c1502e);transform:rotate(45deg);}
+.av-x{position:absolute;top:2px;right:6px;background:none;border:none;font-size:1.1rem;line-height:1;opacity:.45;cursor:pointer;padding:4px;}
+.av-m{width:96px;height:auto;animation:avBob 2.6s ease-in-out infinite;}
+@keyframes avBob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-4px) rotate(-2deg);}}
+@media (prefers-reduced-motion:reduce){.av-img,.av-m{animation:none;}}
+`;
+    (document.head || document.documentElement).appendChild(st);
+  }catch(e){}
+})();
+
+function mOff(){ return !!state.avatarOff; }
+function mSetOff(v){ state.avatarOff = v ? 1 : 0; fxPersist(); try{ renderToday(); }catch(e){} }
+function mPick(arr){ return arr[gHash(todayStr() + arr.length) % arr.length]; }
+function mLine(){
+  const T = M.tx(), p = planGet(), due = (typeof srsDue === "function") ? srsDue().length : 0;
+  const pr = (typeof loadProfile === "function") ? loadProfile() : null;
+  const nm = pr && pr.name ? " " + pr.name : "";
+  const uDone = p.understand >= PLAN_UNDERSTAND_GOAL, pDone = p.practice >= PLAN_PRACTICE_GOAL;
+  if(!state.obDone) return mPick(T.newbie).replace("{name}", M.name);
+  if(uDone && p.listen && pDone) return mPick(T.allDone);
+  if(due > 0 && state.revDate !== todayStr()) return T.due.replace("{n}", due);
+  if((state.streak || 0) >= 3) return T.streak.replace("{n}", state.streak).replace("{name}", nm);
+  return mPick(T.hello).replace("{name}", nm);
+}
+const _mTodayOrig = renderToday;
+window.renderToday = function(){
+  _mTodayOrig();
+  try{
+    const box = document.getElementById("todayBox");
+    if(!box || typeof box.innerHTML !== "string") return;
+    const T = M.tx();
+    if(!mOff()){
+      const row = `<div class="av-row"><img class="av-img" src="${M.img}" alt="${M.name}" width="84" height="107"><div class="av-bubble"><button class="av-x" title="${T.hide}" aria-label="${T.hide}" onclick="mSetOff(true)">×</button>${lpEsc(mLine())}</div></div>`;
+      const k = box.innerHTML.indexOf('<div class="s-hero">');
+      if(k >= 0) box.innerHTML = box.innerHTML.slice(0, k) + row + box.innerHTML.slice(k);
+    } else {
+      box.innerHTML += `<p class="s-about"><button class="s-link" onclick="mSetOff(false)">🐾 ${T.show}</button></p>`;
+    }
+  }catch(e){ console.log("m-today", e && e.message); }
+};
+
+/* Feier-Fenster: Maskottchen statt Emoji-Symbol */
+const _mCelebrate = fxCelebrate;
+window.fxCelebrate = function(o){
+  try{
+    if(!mOff() && o && !o.noAvatar && !(o.icon || "").startsWith("<img")){
+      const emo = o.icon ? o.icon + " " : "";
+      o = Object.assign({}, o, {icon:`<img class="av-m" src="${M.img}" alt="">`, title: emo + (o.title || "")});
+    }
+  }catch(e){}
+  _mCelebrate(o);
+};
+try{ renderToday(); }catch(e){}
 
 </script>
 <script>
