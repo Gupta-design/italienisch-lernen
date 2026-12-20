@@ -1,0 +1,65 @@
+[
+ {
+  "key": "Ciao! Ich bin Passero. Ich zeige dir Schritt für Schritt, wie es losgeht.",
+  "text": "Ciao! Ich bin Passero. Ich zeige dir Schritt für Schritt, wie es losgeht.",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Ciao! Ich bin Passero und begleite dich. Fang einfach mit Schritt 1 an!",
+  "text": "Ciao! Ich bin Passero und begleite dich. Fang einfach mit Schritt 1 an!",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Buongiorno! Ein kleiner Schritt heute reicht.",
+  "text": "Buongiorno! Ein kleiner Schritt heute reicht.",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Schön, dass du da bist! Weiter geht's.",
+  "text": "Schön, dass du da bist! Weiter geht's.",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Ciao! Jeden Tag ein bisschen — so bleibt es hängen.",
+  "text": "Ciao! Jeden Tag ein bisschen — so bleibt es hängen.",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Pssst: Es warten Wörter auf eine Wiederholung. Das dauert nur ein paar Minuten!",
+  "text": "Pssst: Es warten Wörter auf eine Wiederholung. Das dauert nur ein paar Minuten!",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Bravissimo! Du bist schon mehrere Tage in Folge dabei!",
+  "text": "Bravissimo! Du bist schon mehrere Tage in Folge dabei!",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Bravo! Dein Tagesplan ist geschafft. Morgen sehen wir uns wieder!",
+  "text": "Bravo! Dein Tagesplan ist geschafft. Morgen sehen wir uns wieder!",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ },
+ {
+  "key": "Alles erledigt für heute — du kannst stolz sein. Oder ein Spiel wagen?",
+  "text": "Alles erledigt für heute — du kannst stolz sein. Oder ein Spiel wagen?",
+  "voice": "de-DE-SeraphinaMultilingualNeural",
+  "lang": "de-DE",
+  "pitch": "+10%"
+ }
+]

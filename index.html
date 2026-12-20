@@ -1073,7 +1073,7 @@ nav.zone-nav button{font-family:inherit;}
   <p class="small"><a href="#" onclick="event.preventDefault(); document.getElementById('modalImpressum').style.display='flex'">Impressum</a> ·
   <a href="#" onclick="event.preventDefault(); document.getElementById('modalDatenschutz').style.display='flex'">Datenschutz</a></p>
   <p class="small">© 2026 Dirk Schnettler · Alle Rechte vorbehalten</p>
-  <div class="version-tag">v0.43.0</div>
+  <div class="version-tag">v0.44.0</div>
 </footer>
 
 <div class="modal-overlay" id="modalImpressum" style="display:none;">
@@ -14340,14 +14340,27 @@ try{ renderToday(); }catch(e){}
 <script>
 /* ============ MASKOTTCHEN v0.43.0 (Passero) ============ */
 const M_TX = {
-  hide:"Ausblenden", show:"Maskottchen anzeigen",
+  hear:"Anhören", hide:"Ausblenden", show:"Maskottchen anzeigen",
   newbie:["Ciao! Ich bin {name}. Ich zeige dir Schritt für Schritt, wie es losgeht.","Ciao! Ich bin {name} und begleite dich. Fang einfach mit Schritt 1 an!"],
   hello:["Buongiorno{name}! Ein kleiner Schritt heute reicht.","Schön, dass du da bist{name}! Weiter geht's.","Ciao{name}! Jeden Tag ein bisschen — so bleibt es hängen."],
   due:"Pssst: {n} Wörter warten auf eine Wiederholung. Das dauert nur ein paar Minuten!",
   streak:"🔥 {n} Tage in Folge{name} — bravissimo!",
+  dueSay:"Pssst: Es warten Wörter auf eine Wiederholung. Das dauert nur ein paar Minuten!",
+  streakSay:"Bravissimo! Du bist schon mehrere Tage in Folge dabei!",
   allDone:["Bravo! Dein Tagesplan ist geschafft. Morgen sehen wir uns wieder!","Alles erledigt für heute — du kannst stolz sein. Oder ein Spiel wagen?"]
 };
 const M = {tx:()=>M_TX, name:"Passero", img:"images/avatar/passero.webp"};
+function mStrip(x){ return x.replace(/ ?\{name\}/g, ""); }
+function mSayList(T, name){
+  const o = [];
+  T.newbie.forEach(x=>o.push(x.replace("{name}", name)));
+  T.hello.forEach(x=>o.push(mStrip(x)));
+  o.push(T.dueSay, T.streakSay);
+  T.allDone.forEach(x=>o.push(x));
+  return o;
+}
+M.audio = {"Ciao! Ich bin Passero. Ich zeige dir Schritt für Schritt, wie es losgeht.": "m_8720604c1a8151.mp3", "Ciao! Ich bin Passero und begleite dich. Fang einfach mit Schritt 1 an!": "m_c5ced10ac2e87d.mp3", "Buongiorno! Ein kleiner Schritt heute reicht.": "m_bf44cf6678324e.mp3", "Schön, dass du da bist! Weiter geht's.": "m_d9b5ebe1958aeb.mp3", "Ciao! Jeden Tag ein bisschen — so bleibt es hängen.": "m_4b99f475c09159.mp3", "Pssst: Es warten Wörter auf eine Wiederholung. Das dauert nur ein paar Minuten!": "m_a5ca400c55b7fd.mp3", "Bravissimo! Du bist schon mehrere Tage in Folge dabei!": "m_5aad0fc21aa6a4.mp3", "Bravo! Dein Tagesplan ist geschafft. Morgen sehen wir uns wieder!": "m_9a5994d70485e9.mp3", "Alles erledigt für heute — du kannst stolz sein. Oder ein Spiel wagen?": "m_356de732c05eb8.mp3"};
+M.key = function(text){ return text; };
 /* ---------- Maskottchen: Sprechblase auf Heute, Feier-Fenster, ausblendbar ---------- */
 (function(){
   try{
@@ -14359,6 +14372,10 @@ const M = {tx:()=>M_TX, name:"Passero", img:"images/avatar/passero.webp"};
 .av-bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-left:2px solid var(--zone,#c1502e);border-bottom:2px solid var(--zone,#c1502e);transform:rotate(45deg);}
 .av-x{position:absolute;top:2px;right:6px;background:none;border:none;font-size:1.1rem;line-height:1;opacity:.45;cursor:pointer;padding:4px;}
 .av-m{width:96px;height:auto;animation:avBob 2.6s ease-in-out infinite;}
+.av-img.can{cursor:pointer;}
+.av-img.talk{animation:avTalk .45s ease-in-out infinite;}
+.av-say{background:none;border:none;font-size:1.05rem;cursor:pointer;padding:2px 4px;}
+@keyframes avTalk{0%,100%{transform:scale(1) rotate(0);}50%{transform:scale(1.06) rotate(2deg);}}
 @keyframes avBob{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-4px) rotate(-2deg);}}
 @media (prefers-reduced-motion:reduce){.av-img,.av-m{animation:none;}}
 `;
@@ -14374,12 +14391,29 @@ function mLine(){
   const pr = (typeof loadProfile === "function") ? loadProfile() : null;
   const nm = pr && pr.name ? " " + pr.name : "";
   const uDone = p.understand >= PLAN_UNDERSTAND_GOAL, pDone = p.practice >= PLAN_PRACTICE_GOAL;
-  if(!state.obDone) return mPick(T.newbie).replace("{name}", M.name);
-  if(uDone && p.listen && pDone) return mPick(T.allDone);
-  if(due > 0 && state.revDate !== todayStr()) return T.due.replace("{n}", due);
-  if((state.streak || 0) >= 3) return T.streak.replace("{n}", state.streak).replace("{name}", nm);
-  return mPick(T.hello).replace("{name}", nm);
+  if(!state.obDone){ const t = mPick(T.newbie).replace("{name}", M.name); return {t:t, say:t}; }
+  if(uDone && p.listen && pDone){ const t = mPick(T.allDone); return {t:t, say:t}; }
+  if(due > 0 && state.revDate !== todayStr()) return {t:T.due.replace("{n}", due), say:T.dueSay};
+  if((state.streak || 0) >= 3) return {t:T.streak.replace("{n}", state.streak).replace("{name}", nm), say:T.streakSay};
+  const h = mPick(T.hello); return {t:h.replace("{name}", nm), say:mStrip(h)};
 }
+/* Sprechen: nur auf Tipp (Browser blockieren Autoplay), eine wiederverwendete Audio-Instanz (iOS) */
+let mAudio = null, mCur = "";
+function mHasAudio(say){ return !!(M.audio && M.audio[M.key(say)]); }
+function mSpeak(say){
+  if(state.fxMuted) return;
+  const f = M.audio && M.audio[M.key(say)];
+  if(!f) return;
+  try{
+    if(!mAudio) mAudio = new Audio();
+    mAudio.pause();
+    mAudio.src = "audio/" + f;
+    document.querySelectorAll(".av-img").forEach(i=>i.classList.add("talk"));
+    mAudio.onended = mAudio.onerror = function(){ document.querySelectorAll(".av-img").forEach(i=>i.classList.remove("talk")); };
+    const pr = mAudio.play(); if(pr && pr.catch) pr.catch(function(){ document.querySelectorAll(".av-img").forEach(i=>i.classList.remove("talk")); });
+  }catch(e){}
+}
+function mSpeakCur(){ if(mCur) mSpeak(mCur); }
 const _mTodayOrig = renderToday;
 window.renderToday = function(){
   _mTodayOrig();
@@ -14388,7 +14422,9 @@ window.renderToday = function(){
     if(!box || typeof box.innerHTML !== "string") return;
     const T = M.tx();
     if(!mOff()){
-      const row = `<div class="av-row"><img class="av-img" src="${M.img}" alt="${M.name}" width="84" height="107"><div class="av-bubble"><button class="av-x" title="${T.hide}" aria-label="${T.hide}" onclick="mSetOff(true)">×</button>${lpEsc(mLine())}</div></div>`;
+      const L = mLine(); mCur = L.say;
+      const can = mHasAudio(L.say);
+      const row = `<div class="av-row"><img class="av-img${can ? " can" : ""}" src="${M.img}" alt="${M.name}" width="84" height="107"${can ? ' onclick="mSpeakCur()"' : ""}><div class="av-bubble"><button class="av-x" title="${T.hide}" aria-label="${T.hide}" onclick="mSetOff(true)">×</button>${lpEsc(L.t)}${can ? ` <button class="av-say" title="${T.hear}" aria-label="${T.hear}" onclick="mSpeakCur()">🔊</button>` : ""}</div></div>`;
       const k = box.innerHTML.indexOf('<div class="s-hero">');
       if(k >= 0) box.innerHTML = box.innerHTML.slice(0, k) + row + box.innerHTML.slice(k);
     } else {
